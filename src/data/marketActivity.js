@@ -3,6 +3,18 @@ export const marketSections = [
   title: 'Upcoming Open Houses',
   items: [
     {
+      slug: 'glen-heather',
+      status: 'Open House',
+      when: 'Saturday, December 26, 2:00 to 4:00 PM',
+      // The card disappears by itself after this time.
+      ends: '2026-12-26T16:00:00-06:00',
+      address: '2351 Glen Heather Lane',
+      city: 'Prosper, Texas 75078',
+      price: '$799,999 or $4,799 / Month',
+      image: '/listings/glen-heather/front-exterior.jpg',
+      link: '/listings/glen-heather'
+    },
+    {
       slug: 'bird-creek',
       status: 'Open House',
       when: 'Sunday, December 27, 1:00 to 3:00 PM',

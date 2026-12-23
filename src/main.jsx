@@ -520,6 +520,9 @@ function GlenHeatherPage() {
           <h1>2351 Glen Heather Lane</h1>
           <p>Prosper, Texas 75078 • Star Trail • For Sale or Lease</p>
           <p className="listingPrice">$799,999 or $4,799 / Month</p>
+          {Date.now() < Date.parse('2026-12-26T16:00:00-06:00') && (
+            <p className="openHouseNote">Open House: Saturday, December 26, 2:00 to 4:00 PM</p>
+          )}
           <ViewCounter slug="glen-heather" />
           <div className="buttons">
             <a href="#private-tour" className="btnGold">Schedule Private Tour</a>
@@ -638,6 +641,7 @@ function WatertownPage() {
           <h1>412 Watertown Drive</h1>
           <p>McKinney, Texas 75071 • Brand-New Home</p>
           <p className="listingPrice">$3,499 / Month</p>
+          <p>Available January 1, 2027 • $3,499 security deposit</p>
           <div className="buttons">
             <a href="#contact" className="btnGold">Schedule Private Tour</a>
             <a href="tel:9725520158" className="btnOutline">Call Harish</a>
@@ -655,10 +659,10 @@ function WatertownPage() {
       <section className="listingSection">
         <h2>Brand-New Home for Lease in McKinney</h2>
         <p className="listingDescription">
-          This new five-bedroom, three-bath home is available for lease at $3,499 per month (MLS# 21455444). The vaulted living room opens to a white kitchen with a large island and stainless steel appliances.
+          This new five-bedroom, three-bath home is available for lease from January 1, 2027 at $3,499 per month, with a $3,499 security deposit (MLS# 21455444). The vaulted living room opens to a white kitchen with a large island and stainless steel appliances.
         </p>
         <p className="listingDescription">
-          Harish Patel represented the buyer when the home closed in December 2026. Contact him for move-in dates, lease terms and showing times.
+          Harish Patel represented the buyer when the home closed in December 2026. Contact him for lease terms and showing times.
         </p>
       </section>
 
@@ -2920,6 +2924,9 @@ function HomePage() {
             <p className="eyebrow dark">Featured Listing • For Sale or Lease</p>
             <h2>2351 Glen Heather Lane, Prosper</h2>
             <div className="incentiveBanner">$799,999 or $4,799 / Month</div>
+            {Date.now() < Date.parse('2026-12-26T16:00:00-06:00') && (
+              <p className="openHouseNote">Open House: Saturday, December 26, 2:00 to 4:00 PM</p>
+            )}
             <p>Five-bedroom Star Trail home with 4.5 baths, a private study, formal dining, game room, media room, and an open kitchen and living area.</p>
             <a href="/listings/glen-heather" className="btnGold">View Full Details</a>
           </div>
