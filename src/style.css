@@ -1697,3 +1697,8 @@ body:has(.leadPage) .holidaySnow{display:none}
 .listingQr p{margin:6px 0 10px;color:#444;line-height:1.45}
 .listingQr a{color:#8a6a10;font-weight:700}
 @media(max-width:480px){.listingQr{gap:14px;padding:14px}.listingQr img{width:112px;height:112px}}
+
+.leadLinks{margin-top:56px}
+.leadLinks h2{font-size:28px;margin-bottom:14px}
+.leadLinks p{display:flex;flex-wrap:wrap;gap:12px 26px}
+.leadLinks a{color:#8a6a10;font-weight:700;padding:6px 0}

@@ -54,6 +54,24 @@ const pages = {
       ['timeline', 'When might you sell?', ['Within 3 months', '3 to 6 months', '6 to 12 months', 'Just curious']]
     ],
     note: 'Updates or anything else Harish should know (optional)'
+  },
+  '/moving-to-dfw': {
+    title: 'Moving to Dallas-Fort Worth',
+    subject: 'Relocation Request',
+    eyebrow: 'Relocating to North Texas',
+    heading: 'Moving to Dallas-Fort Worth?',
+    intro: 'Tell Harish where you will be working, your budget and your timing. He will suggest cities and homes that fit, whether you plan to buy or lease first.',
+    button: 'Plan my move',
+    done: 'Your request is on its way. Harish will call, text or email you soon.',
+    first: [['moving_from', 'Moving from (city and state)', 'text', true, 'off']],
+    fields: [
+      ['plan', 'Do you plan to buy or lease?', ['Buy', 'Lease first, then buy', 'Lease', 'Not sure yet']],
+      ['budget', 'Budget', ['Lease up to $3,000 a month', 'Lease over $3,000 a month', 'Buy up to $400,000', 'Buy $400,000 to $600,000', 'Buy $600,000 to $900,000', 'Buy over $900,000', 'Not sure yet']],
+      ['move_date', 'When are you moving?', ['Within 30 days', '1 to 3 months', '3 to 6 months', 'More than 6 months']],
+      ['home_to_sell', 'Do you have a home to sell first?', ['No', 'Yes, in Texas', 'Yes, in another state']]
+    ],
+    note: 'Work location, bedrooms, or anything else that matters (optional)',
+    links: [['Prosper', '/cities/prosper'], ['Frisco', '/cities/frisco'], ['McKinney', '/cities/mckinney'], ['Plano', '/cities/plano']]
   }
 }
 
@@ -121,6 +139,12 @@ export default function LeadPage({ page, Header, Footer, rentals }) {
               <button className="full" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending...' : page.button}</button>
             </form>
           </>
+        )}
+        {page.links && (
+          <section className="leadLinks">
+            <h2>Look around North Texas</h2>
+            <p>{page.links.map(([name, href]) => <a key={href} href={href}>{name}</a>)}<a href="/rentals">Homes for lease</a><a href="/#listings">All listings</a></p>
+          </section>
         )}
         {rentals && (
           <section className="leadRentals">
