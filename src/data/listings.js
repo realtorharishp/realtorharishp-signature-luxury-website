@@ -20,6 +20,16 @@ export const listings = [
     link: '/listings/glen-heather'
   },
   {
+    slug: '412-watertown',
+    status: 'For Lease',
+    title: '412 Watertown Drive',
+    city: 'McKinney, Texas 75071',
+    price: '$3,499 / Month',
+    image: '/listings/closed/412-watertown.jpg',
+    facts: ['5 Bed', '3 Bath', '3,060 Sq Ft', 'Built 2026'],
+    link: '/listings/412-watertown'
+  },
+  {
     slug: 'bird-creek',
     status: 'Premium Residential Sale',
     title: '725 Bird Creek Drive',

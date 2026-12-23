@@ -76,6 +76,7 @@ function ContactForm() {
         <option>Investing</option>
         <option>Commercial</option>
         <option>2351 Glen Heather Lane Private Tour</option>
+        <option>412 Watertown Drive Lease Tour</option>
         <option>14839 Story Lane Private Tour</option>
       </select>
       <textarea name="message" placeholder="Tell me about your real estate goals" required></textarea>
@@ -633,12 +634,12 @@ function WatertownPage() {
       >
         <div className="listingHeroContent">
           <a href="/#listings" className="backLink">← Back to Listings</a>
-          <p className="eyebrow">Sold</p>
+          <p className="eyebrow">For Lease</p>
           <h1>412 Watertown Drive</h1>
-          <p>McKinney, Texas 75071 • New Construction</p>
-          <p className="listingPrice">Closed December 2026</p>
+          <p>McKinney, Texas 75071 • Brand-New Home</p>
+          <p className="listingPrice">$3,499 / Month</p>
           <div className="buttons">
-            <a href="#contact" className="btnGold">Find a Similar Home</a>
+            <a href="#contact" className="btnGold">Schedule Private Tour</a>
             <a href="tel:9725520158" className="btnOutline">Call Harish</a>
           </div>
         </div>
@@ -652,9 +653,12 @@ function WatertownPage() {
       </section>
 
       <section className="listingSection">
-        <h2>Recently Sold in McKinney</h2>
+        <h2>Brand-New Home for Lease in McKinney</h2>
         <p className="listingDescription">
-          Harish Patel represented the buyer of this new five-bedroom, three-bath home, which closed in December 2026. It has a vaulted living room open to a white kitchen with a large island.
+          This new five-bedroom, three-bath home is available for lease at $3,499 per month (MLS# 21455444). The vaulted living room opens to a white kitchen with a large island and stainless steel appliances.
+        </p>
+        <p className="listingDescription">
+          Harish Patel represented the buyer when the home closed in December 2026. Contact him for move-in dates, lease terms and showing times.
         </p>
       </section>
 
@@ -679,8 +683,8 @@ function WatertownPage() {
 
       <section id="contact" className="contact">
         <p className="eyebrow">Contact Harish Patel</p>
-        <h2>Looking for a Home Like This?</h2>
-        <p>Submit your information below and Harish will follow up with similar homes.</p>
+        <h2>Interested in 412 Watertown Drive?</h2>
+        <p>Submit your information below and Harish will follow up with lease and tour details.</p>
         <ContactForm />
       </section>
 
