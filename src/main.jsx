@@ -2789,7 +2789,7 @@ function CityPage({ city }) {
   <h2>Featured Properties in {city.city}</h2>
 
   <div className="propertyGrid">
-    {cityListings.map((p) => (
+    {cityListings.map((p, index) => (
       <article className="propertyCard" key={p.number}>
         <div className="imageWrap">
           <img src={p.image} alt={`${p.title}, ${p.city}`} />
