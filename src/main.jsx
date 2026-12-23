@@ -328,7 +328,7 @@ function MarketActivitySection() {
 
                   <strong>{item.price}</strong>
                   {item.when && <p className="openHouseWhen">{item.when}</p>}
-                  {item.when && item.link && <a className="openHouseLink" href={item.link}>View Details</a>}
+                  {item.link && <a className="openHouseLink" href={item.link}>{item.when ? 'View Details' : 'View Photos'}</a>}
                 </div>
               </div>
             ))}
@@ -586,6 +586,101 @@ function GlenHeatherPage() {
         <p className="eyebrow">Contact Harish Patel</p>
         <h2>Interested in 2351 Glen Heather Lane?</h2>
         <p>Submit your information below and Harish will follow up with property and tour details.</p>
+        <ContactForm />
+      </section>
+
+      <footer>
+        <img src="/rek-logo.png" alt="REKonnection Logo" />
+        <p>Harish Patel • Realtor® • 972-552-0158 • realtor.harishp@gmail.com</p>
+        <p className="footerAddress">100 N Central Expwy, Suite #913, Richardson, TX 75080</p>
+        <FooterLinks />
+        <SocialLinks />
+      </footer>
+
+      <FloatingSocialBar />
+      <FloatingButtons />
+    </div>
+  )
+}
+
+function WatertownPage() {
+  const front = '/listings/closed/412-watertown.jpg'
+  const photos = [
+    ['side-exterior', 'Side Exterior'],
+    ['kitchen', 'Kitchen'],
+    ['living-room', 'Living Room'],
+    ['entry-hall', 'Entry Hall'],
+    ['staircase', 'Staircase'],
+    ['primary-bedroom', 'Primary Bedroom'],
+    ['primary-bath', 'Primary Bath'],
+    ['primary-shower', 'Primary Shower'],
+    ['upstairs-room', 'Bonus Room'],
+    ['bedroom-1', 'Bedroom'],
+    ['double-vanity-bath', 'Double-Vanity Bath'],
+    ['bedroom-2', 'Bedroom'],
+    ['closet', 'Walk-In Closet']
+  ].map(([file, room]) => [`/listings/412-watertown/${file}.jpg`, room])
+
+  return (
+    <div>
+      <Header />
+
+      <section
+        className="listingPageHero"
+        style={{
+          background: `linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82)), url('${front}') center/cover no-repeat`
+        }}
+      >
+        <div className="listingHeroContent">
+          <a href="/#listings" className="backLink">← Back to Listings</a>
+          <p className="eyebrow">Sold</p>
+          <h1>412 Watertown Drive</h1>
+          <p>McKinney, Texas 75071 • New Construction</p>
+          <p className="listingPrice">Closed December 2026</p>
+          <div className="buttons">
+            <a href="#contact" className="btnGold">Find a Similar Home</a>
+            <a href="tel:9725520158" className="btnOutline">Call Harish</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="statsBar">
+        <div><strong>5 Bed</strong></div>
+        <div><strong>3 Bath</strong></div>
+        <div><strong>3,060 Sq Ft</strong></div>
+        <div><strong>Built 2026</strong></div>
+      </section>
+
+      <section className="listingSection">
+        <h2>Recently Sold in McKinney</h2>
+        <p className="listingDescription">
+          Harish Patel represented the buyer of this new five-bedroom, three-bath home, which closed in December 2026. It has a vaulted living room open to a white kitchen with a large island.
+        </p>
+      </section>
+
+      <section className="listingSection alt">
+        <h2>Photo Gallery</h2>
+        <div className="photoGrid">
+          {[[front, 'Front Exterior'], ...photos].map(([src, room]) => (
+            <a key={src} className={src === front ? 'wide' : undefined} href={src} target="_blank" rel="noopener noreferrer">
+              <img src={src} alt={`${room}, 412 Watertown Drive`} loading="lazy" />
+              <span>{room}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="listingSection">
+        <h2>Video Walkthrough</h2>
+        <video className="walkthrough" controls muted playsInline preload="none" poster="/listings/412-watertown/kitchen.jpg">
+          <source src="/listings/412-watertown/walkthrough.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <section id="contact" className="contact">
+        <p className="eyebrow">Contact Harish Patel</p>
+        <h2>Looking for a Home Like This?</h2>
+        <p>Submit your information below and Harish will follow up with similar homes.</p>
         <ContactForm />
       </section>
 
@@ -2958,6 +3053,10 @@ if (window.location.pathname.startsWith('/cities/') && cityPage) {
 }
   if (/^\/listings\/glen-heather\/?$/.test(window.location.pathname)) {
     return <GlenHeatherPage />
+  }
+
+  if (/^\/listings\/412-watertown\/?$/.test(window.location.pathname)) {
+    return <WatertownPage />
   }
 
   if (window.location.pathname === '/listings/corner/corner') {

@@ -31,6 +31,7 @@ export const marketSections = [
           city: 'McKinney, TX 75071',
           price: 'Closed December 2026',
           image: '/listings/closed/412-watertown.jpg',
+          link: '/listings/412-watertown',
           status: 'SOLD'
         },
        {
