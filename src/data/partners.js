@@ -57,7 +57,7 @@ export const partners = [
 
   {
     name: 'Kanam Realty Group',
-    logo: '/partners/kanam-logo.png',
+    logo: '',
     category: 'Preferred Property Management Partner',
     contact: 'Ketan Parikh',
     phone: '(972) 333-7559',

@@ -35,6 +35,8 @@ export const marketSections = [
     items: [
       {
         address: '605 Ridgewood Drive',
+        // This offer stops showing after December 31, 2026.
+        note: Date.now() < Date.parse('2027-01-01T00:00:00-06:00') ? '$500 off the first month if leased by December 31, 2026' : '',
         city: 'Van Alstyne, Texas 75495',
         price: '$2,199 / Month',
         image: '/listings/605-ridgewood/exterior.jpg',

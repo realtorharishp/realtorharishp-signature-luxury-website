@@ -736,6 +736,9 @@ function RidgewoodPage() {
           <p>Van Alstyne, Texas 75495 • Rolling Ridge</p>
           <p className="listingPrice">$2,199 / Month</p>
           <p>Available now • $2,199 security deposit</p>
+          {Date.now() < Date.parse('2027-01-01T00:00:00-06:00') && (
+            <p className="openHouseNote">$500 off the first month if leased by December 31, 2026</p>
+          )}
           <div className="buttons">
             <a href="#contact" className="btnGold">Schedule Private Tour</a>
             <a href="tel:9725520158" className="btnOutline">Call Harish</a>
