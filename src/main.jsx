@@ -465,7 +465,7 @@ function CornerPostPage() {
 function GlenHeatherPage() {
   // Photos live in public/listings/glen-heather/. Add new ones to this list.
   const glenPhotos = [
-    ['exterior', 'Front Exterior'],
+    ['front-exterior', 'Front Exterior'],
     ['living-room-windows', 'Living Room'],
     ['foyer', 'Two-Story Foyer'],
     ['living-kitchen-1', 'Living Room and Kitchen'],
@@ -505,7 +505,7 @@ function GlenHeatherPage() {
         className="listingPageHero"
         style={{
           background:
-            "linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82)), url('/listings/glen-heather/exterior.jpg') center/cover no-repeat"
+            "linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82)), url('/listings/glen-heather/front-exterior.jpg') center/cover no-repeat"
         }}
       >
         <div className="listingHeroContent">
@@ -549,7 +549,7 @@ function GlenHeatherPage() {
         <p className="listingDescription">Interior photos are virtually staged. Furniture and decor are for illustration and are not included.</p>
         <div className="photoGrid">
           {glenPhotos.map(([file, room]) => (
-            <a key={file} className={file === 'exterior' ? 'wide' : undefined} href={`/listings/glen-heather/${file}.jpg`} target="_blank" rel="noopener noreferrer">
+            <a key={file} className={file === 'front-exterior' ? 'wide' : undefined} href={`/listings/glen-heather/${file}.jpg`} target="_blank" rel="noopener noreferrer">
               <img src={`/listings/glen-heather/${file}.jpg`} alt={`${room}, 2351 Glen Heather Lane`} loading="lazy" />
               <span>{room}</span>
             </a>
@@ -2809,7 +2809,7 @@ function HomePage() {
       <section className="featuredListing">
         <div className="featuredListingInner">
           <img
-            src="/listings/glen-heather/exterior.jpg"
+            src="/listings/glen-heather/front-exterior.jpg"
             alt="2351 Glen Heather Lane Prosper TX"
           />
           <div className="featuredCopy">

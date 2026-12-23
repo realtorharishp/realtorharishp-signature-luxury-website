@@ -5,7 +5,7 @@ export const listings = [
     title: '2351 Glen Heather Lane',
     city: 'Prosper, Texas 75078',
     price: '$799,999',
-    image: '/listings/glen-heather/exterior.jpg',
+    image: '/listings/glen-heather/front-exterior.jpg',
     facts: ['5 Bed', '4.5 Bath', '3,915 Sq Ft', 'Built 2021'],
     link: '/listings/glen-heather'
   },
@@ -15,7 +15,7 @@ export const listings = [
     title: '2351 Glen Heather Lane',
     city: 'Prosper, Texas 75078',
     price: '$4,799 / Month',
-    image: '/listings/glen-heather/exterior.jpg',
+    image: '/listings/glen-heather/front-exterior.jpg',
     facts: ['5 Bed', '4.5 Bath', '3,915 Sq Ft', 'Built 2021'],
     link: '/listings/glen-heather'
   },
