@@ -1648,4 +1648,6 @@ footer .socialIcons {
 .photoGrid a{position:relative;display:block;border-radius:20px;overflow:hidden}
 .photoGrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .photoGrid span{position:absolute;left:12px;bottom:12px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px}
-@media(max-width:900px){.photoGrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.photoGrid .wide{grid-column:span 2}
+.photoGrid .wide img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+@media(max-width:900px){.photoGrid .wide{aspect-ratio:3/2}.photoGrid{grid-template-columns:repeat(2,1fr);gap:10px}}
