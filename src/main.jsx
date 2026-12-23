@@ -328,6 +328,7 @@ function MarketActivitySection() {
                   <p>{item.city}</p>
 
                   <strong>{item.price}</strong>
+                  {item.note && <p className="imageNote">{item.note}</p>}
                   {item.when && <p className="openHouseWhen">{item.when}</p>}
                   {item.link && <a className="openHouseLink" href={item.link}>{item.when ? 'View Details' : 'View Photos'}</a>}
                 </div>

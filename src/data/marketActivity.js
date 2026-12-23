@@ -112,7 +112,8 @@ export const marketSections = [
           address: '6204 Emery Hill Drive',
           city: 'Mckinney, TX',
           price: '$359,999',
-          image: '/listings/closed/6204-emery-hill.svg',
+          image: '/listings/closed/6204-emery-hill.jpg',
+          note: 'Image is a builder rendering',
           status: 'SOLD'
         },
        
