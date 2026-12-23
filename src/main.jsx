@@ -62,8 +62,34 @@ function Header() {
   )
 }
 
+const listingQr = {
+  '/listings/glen-heather': ['2351-glen-heather', '2351 Glen Heather Lane'],
+  '/listings/412-watertown': ['412-watertown', '412 Watertown Drive'],
+  '/listings/605-ridgewood': ['605-ridgewood', '605 Ridgewood Drive'],
+  '/listings/washington': ['9929-george-washington', '9929 George Washington Dr'],
+  '/listings/4414-silverweed-lane': ['4414-silverweed', '4414 Silverweed Lane'],
+  '/listings/400-stonebrook': ['400-stonebrook-303', '400 Stonebrook Pkwy #303'],
+  '/listings/400-stonebrook-pkwy': ['400-stonebrook-301', '400 Stonebrook Pkwy #301']
+}
+
+function ListingQr() {
+  const qr = listingQr[window.location.pathname.replace(/\/$/, '')]
+  if (!qr) return null
+  return (
+    <div className="listingQr">
+      <img src={`/qr/${qr[0]}.png`} alt={`QR code that opens the page for ${qr[1]}`} loading="lazy" />
+      <div>
+        <strong>Share this listing</strong>
+        <p>Scan the code to open {qr[1]} on another phone.</p>
+        <a href={`/qr/${qr[0]}.png`} download={`${qr[0]}-qr.png`}>Download QR code</a>
+      </div>
+    </div>
+  )
+}
+
 function ContactForm() {
   return (
+    <>
     <form action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="f4aedf9e-e6a7-4792-aa46-6783dd738aa8" />
       <input type="text" name="name" placeholder="Your Name" required />
@@ -86,6 +112,8 @@ function ContactForm() {
       <input type="hidden" name="subject" value="New Website Lead - REKonnection" />
       <button type="submit">Send Message</button>
     </form>
+    <ListingQr />
+    </>
   )
  
 }

@@ -1690,3 +1690,10 @@ body:has(.leadPage) .holidaySnow{display:none}
 .rentalAsk{margin:-6px 0 20px;color:#444}
 .rentalAsk a{color:#8a6a10;font-weight:700}
 @media(max-width:700px){.leadPage{padding:44px 6% 110px}.leadForm{grid-template-columns:1fr}}
+
+.listingQr{display:flex;align-items:center;gap:22px;max-width:520px;margin:44px auto 0;padding:18px;border-radius:16px;background:#fff;color:#111;text-align:left}
+.listingQr img{width:148px;height:148px;flex:none}
+.listingQr strong{font-size:20px}
+.listingQr p{margin:6px 0 10px;color:#444;line-height:1.45}
+.listingQr a{color:#8a6a10;font-weight:700}
+@media(max-width:480px){.listingQr{gap:14px;padding:14px}.listingQr img{width:112px;height:112px}}
