@@ -1651,3 +1651,6 @@ footer .socialIcons {
 .photoGrid .wide{grid-column:span 2}
 .photoGrid .wide img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 @media(max-width:900px){.photoGrid .wide{aspect-ratio:3/2}.photoGrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+.activityBody .openHouseWhen{margin:12px 0 8px;color:#111;font-weight:700}
+.activityBody .openHouseLink{color:#8a6a10;font-weight:700}

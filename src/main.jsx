@@ -299,7 +299,10 @@ function FeaturedListingsCarousel() {
   )
 }
 function MarketActivitySection() {
- const sections = marketSections
+ const sections = marketSections.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => !item.ends || Date.now() < Date.parse(item.ends))
+  }))
 
   return (
     <section className="marketActivity">
@@ -324,6 +327,8 @@ function MarketActivitySection() {
                   <p>{item.city}</p>
 
                   <strong>{item.price}</strong>
+                  {item.when && <p className="openHouseWhen">{item.when}</p>}
+                  {item.when && item.link && <a className="openHouseLink" href={item.link}>View Details</a>}
                 </div>
               </div>
             ))}

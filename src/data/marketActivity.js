@@ -4,7 +4,10 @@ export const marketSections = [
   items: [
     {
       slug: 'bird-creek',
-      status: 'Premium Residential Sale',
+      status: 'Open House',
+      when: 'Sunday, December 27, 1:00 to 3:00 PM',
+      // The card disappears by itself after this time.
+      ends: '2026-12-27T15:00:00-06:00',
       address: '725 Bird Creek Drive',
       city: 'Little Elm, Texas 75068',
       price: '$313,999',
@@ -27,7 +30,7 @@ export const marketSections = [
           address: '412 Watertown Drive',
           city: 'McKinney, TX 75071',
           price: 'Closed December 2026',
-          image: '/listings/closed/412-watertown.svg',
+          image: '/listings/closed/412-watertown.jpg',
           status: 'SOLD'
         },
        {
