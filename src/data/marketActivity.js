@@ -23,7 +23,7 @@ export const marketSections = [
       address: '725 Bird Creek Drive',
       city: 'Little Elm, Texas 75068',
       price: '$313,999',
-      image: '/premium-listings/bird-creek-front.png',
+      image: '/premium-listings/bird-creek-front.jpg',
       facts: ['3 Bed', '2 Bath', '2,025 Sq Ft', 'Built 2017'],
       link: '/listings/bird-creek/'
     }
@@ -43,7 +43,7 @@ export const marketSections = [
       },
       {
         address: '9929 George Washington Dr',
-        city: 'McKinney, Texas 75070',
+        city: 'McKinney, Texas 75072',
         price: '$2,199 / Month',
         image: '/listings/washington/washington-1.jpg',
         status: 'For Lease',
@@ -96,6 +96,7 @@ export const marketSections = [
           city: 'Little Elm, Texas 75068',
           price: '$3,595 / Month',
           image: '/listings/Yarrow/Yarrow-1.jpg',
+          link: '/listings/Yarrow/Yarrow',
           status: 'Leased'
         },
         
@@ -134,7 +135,7 @@ export const marketSections = [
           address: '5544 Riverton CT',
           city: 'Plano, TX',
           price: '$1,350,100',
-          image: '/listings/5544-Riverton-CT.png',
+          image: '/listings/5544-Riverton-CT.jpg',
           status: 'SOLD'
         },
 

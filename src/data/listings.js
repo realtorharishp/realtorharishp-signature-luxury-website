@@ -43,14 +43,14 @@ export const listings = [
     slug: 'washington',
     status: 'For Lease',
     title: '9929 George Washington Dr',
-    city: 'McKinney, Texas 75070',
+    city: 'McKinney, Texas 75072',
     price: '$2,199 / Month',
     image: '/listings/washington/washington-1.jpg',
     gallery: Array.from(
       { length: 15 },
       (_, i) => `/listings/washington/washington-${i + 1}.jpg`
     ),
-    facts: ['3 Bed', '2 Bath', '1,700 Sq Ft', 'Built 2005'],
+    facts: ['3 Bed', '2 Bath', '1,700 Sq Ft', 'Built 2004'],
     link: '/listings/washington'
   },
   {
@@ -59,23 +59,9 @@ export const listings = [
     title: '725 Bird Creek Drive',
     city: 'Little Elm, Texas 75068',
     price: '$313,999',
-    image: '/premium-listings/bird-creek-front.png',
+    image: '/premium-listings/bird-creek-front.jpg',
     facts: ['3 Bed', '2 Bath', '2,025 Sq Ft', 'Built 2017'],
     link: '/listings/bird-creek/'
-  },
-  {
-    slug: 'Yarrow',
-    status: 'LEASED',
-    title: '625 Yarrow Street',
-    city: 'Little Elm, Texas 75068',
-    price: '$3,595',
-    image: '/listings/Yarrow/Yarrow-1.jpg',
-    gallery: Array.from(
-      { length: 15 },
-      (_, i) => `/listings/Yarrow/Yarrow-${i + 1}.jpg`
-    ),
-    facts: ['5 Bed', '4 Bath', '4,070 Sq Ft', 'Built 2018'],
-    link: '/listings/Yarrow/Yarrow'
   },
   {
     slug: '400-stonebrook-303',

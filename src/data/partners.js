@@ -77,7 +77,7 @@ export const partners = [
 
   {
     name: 'IG ONE CALL',
-    logo: '/partners/isreal-handyman-logo.png',
+    logo: '',
     category: 'Preferred Handyman Partner',
     contact: 'Israel Gomez',
     phone: '(214) 316-3844',

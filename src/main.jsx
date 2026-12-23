@@ -320,7 +320,7 @@ function MarketActivitySection() {
           <div className="activityGrid">
             {section.items.map((item) => (
               <div className="activityCard" key={item.address}>
-                <img src={item.image} alt={item.address} />
+                <img src={item.image} alt={item.address} loading="lazy" />
 
                 <div className="activityBody">
                   <span>{item.status}</span>
@@ -735,7 +735,7 @@ function RidgewoodPage() {
           <h1>605 Ridgewood Drive</h1>
           <p>Van Alstyne, Texas 75495 • Rolling Ridge</p>
           <p className="listingPrice">$2,199 / Month</p>
-          <p>Available now • $2,299 security deposit</p>
+          <p>Available now • $2,199 security deposit</p>
           <div className="buttons">
             <a href="#contact" className="btnGold">Schedule Private Tour</a>
             <a href="tel:9725520158" className="btnOutline">Call Harish</a>
@@ -1514,10 +1514,12 @@ function SilverweedPage() {
   )
 }
 function Stonebrook301Page() {
-  const stonebrookImages = Array.from(
-    { length: 17 },
-    (_, i) => `/listings/400-stonebrook-pkwy/stonebrook-${i + 1}.jpg`
-  )
+  const photos = [
+    [16, 'Lobby and Reception'], [12, 'Conference Room'], [5, 'Break Room'],
+    [9, 'Private Office'], [4, 'Private Office'], [3, 'Private Office'],
+    [15, 'Reception Desk'], [17, 'Reception Desk'], [6, 'Private Office'],
+    [14, 'Hallway'], [2, 'Hallway'], [11, 'Restroom']
+  ].map(([n, room]) => [`/listings/400-stonebrook-301/stone-${n}.jpg`, room])
 
   return (
     <div>
@@ -1527,7 +1529,7 @@ function Stonebrook301Page() {
         className="listingPageHero"
         style={{
           background:
-            "linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.78)), url('/listings/400-stonebrook-pkwy/stonebrook-1.jpg') center/cover no-repeat"
+            "linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.78)), url('/listings/400-stonebrook-301/stone-16.jpg') center/cover no-repeat"
         }}
       >
         <div className="listingHeroContent">
@@ -1575,17 +1577,14 @@ function Stonebrook301Page() {
           Stonebrook Pkwy in Frisco with easy access to major highways.
         </p>
 
-        <PropertyReel
-          images={stonebrookImages}
-          address="400 Stonebrook Pkwy #301"
-          city="Frisco, TX 75034"
-          price="$3,299/mo"
-          beds="4 Offices" baths="1" sqft="1,225" built="Suite 301"
-          listingUrl="/listings/400-stonebrook-pkwy"
-          tourUrl="https://calendly.com/realtor-harishp/30min"
-          roomLabels={['Private Office','Property Overview','Private Office','Private Office','Break Room','Break Room','Private Office','Break Room','Private Office','Private Office','Lobby / Reception','Lobby / Reception','Hallway','Hallway','Conference Room','Conference Room','Restroom']}
-          slideTitles={['Spacious Private Office Suite','400 Stonebrook Pkwy Suite #301 — For Lease','Private Office with Dual Workstations','Office Suite with Ample Natural Light','Stainless Kitchenette with Refrigerator','Break Room with Full Appliances','Corner Office with Dual Windows','Kitchenette with Sink & Microwave','Bright Corner Office Suite','Private Office with Natural Light','Reception Lobby with Desk & Storage','Main Lobby Office with Ceiling Fan','Interior Hallway & Office Wing','Entry Hallway with Smart Thermostat','Conference Room with TV & Seating','Spacious 6-Person Conference Room','ADA Accessible Restroom']}
-        />
+        <div className="photoGrid">
+          {photos.map(([src, room]) => (
+            <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+              <img src={src} alt={`${room}, 400 Stonebrook Pkwy #301`} loading="lazy" />
+              <span>{room}</span>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section id="contact" className="contact">
@@ -1725,11 +1724,16 @@ function RecommendedBusinessesSection() {
               {business.category}
             </p>
 
-            <img
-              src={business.logo}
-              alt={business.name}
-              className="partnerLogo"
-            />
+            {business.logo ? (
+              <img
+                src={business.logo}
+                alt={business.name}
+                className="partnerLogo"
+                loading="lazy"
+              />
+            ) : (
+              <div className="partnerLogo partnerName" aria-hidden="true">{business.name}</div>
+            )}
 
             <h3>{business.name}</h3>
 
@@ -2236,7 +2240,7 @@ function YarrowPage() {
     ['Spacious 4,070 Sq Ft Floor Plan', 'One of the larger homes in the neighborhood, offering five bedrooms and four full bathrooms across a thoughtfully designed two-story layout.'],
     ['Primary Suite on the Main Floor', 'Private main-level primary retreat with an ensuite spa bath, dual vanities, soaking tub, and an oversized walk-in closet.'],
     ['Built for Entertaining', 'Open-concept kitchen and living areas flow together, complemented by an upstairs game room and media room for movie nights and gatherings.'],
-    ['3-Car Garage & Storage', 'A rare 3-car garage provides ample parking and storage space, a sought-after feature at this price point.'],
+    ['3-Car Garage & Storage', 'A rare 3-car garage provides ample parking and storage space.'],
     ['2018 Construction', 'Modern build quality with contemporary finishes and systems newer than much of the surrounding inventory.'],
     ['Prime Little Elm Location', 'Located in Little Elm, TX with easy access to Lake Lewisville, top-rated schools, shopping, and dining.']
   ]
@@ -2254,13 +2258,13 @@ function YarrowPage() {
       >
         <div className="listingHeroContent">
           <a href="/#listings" className="backLink">← Back to Listings</a>
-          <p className="eyebrow">Residential Sale</p>
+          <p className="eyebrow">Leased</p>
           <h1>625 Yarrow Street</h1>
           <p>Little Elm, Texas 75068 • 2018 Build • Primary Down</p>
-          <p className="listingPrice">$774,999</p>
+          <p className="listingPrice">$3,595 / Month</p>
           <ViewCounter slug="Yarrow" />
           <div className="buttons">
-            <a href="#contact" className="btnGold">Schedule Private Tour</a>
+            <a href="#contact" className="btnGold">Find a Similar Home</a>
             <a href="tel:9725520158" className="btnOutline">Call Harish</a>
           </div>
         </div>
@@ -2281,7 +2285,7 @@ function YarrowPage() {
           Welcome to 625 Yarrow Street — a spacious 4,070 square foot home in Little Elm offering five bedrooms and four full bathrooms across a versatile two-story floor plan. Built in 2018, this home blends contemporary design with everyday functionality, anchored by an open-concept kitchen and living space ideal for both daily life and entertaining.
         </p>
         <p className="listingDescription">
-          The main-floor primary suite offers a private retreat with a spa-inspired ensuite bath, while the second floor features additional bedrooms, a game room, and a dedicated media room. A 3-car garage and covered patio round out this exceptional Little Elm offering, listed at $774,999.
+          The main-floor primary suite offers a private retreat with a spa-inspired ensuite bath, while the second floor features additional bedrooms, a game room, and a dedicated media room. A 3-car garage and covered patio round out this exceptional Little Elm offering. This home has been leased.
         </p>
         <div className="highlightGrid">
           {highlights.map((item) => <div key={item}>{item}</div>)}
@@ -2294,7 +2298,7 @@ function YarrowPage() {
           images={yarrowImages}
           address="625 Yarrow Street"
           city="Little Elm, Texas 75068"
-          price="$774,999"
+          price="$3,595 / Month"
           beds="5" baths="4" sqft="4,070" built="2018"
           listingUrl="/listings/Yarrow/Yarrow"
           roomLabels={['Exterior','Entry','Living Room','Living Room','Kitchen','Kitchen','Kitchen','Dining','Primary Suite','Primary Bath','Primary Bath','Game Room','Media Room','Bedroom','Backyard']}
@@ -2310,9 +2314,9 @@ function YarrowPage() {
       </section>
 
       <section className="tourCTA">
-        <p className="eyebrow">Private Tour</p>
-        <h2>Schedule Your Showing Today</h2>
-        <p>Contact Harish Patel to tour 625 Yarrow Street or request full pricing and availability details.</p>
+        <p className="eyebrow">Similar Homes</p>
+        <h2>Looking for a Similar Home?</h2>
+        <p>This home has been leased. Contact Harish Patel for similar homes in Little Elm.</p>
         <div className="tourActions">
           <a className="btnGold" href="tel:9725520158">Call 972-552-0158</a>
           <a className="btnOutline" href="sms:9725520158">Text Harish</a>
@@ -2322,8 +2326,8 @@ function YarrowPage() {
 
       <section id="contact" className="contact">
         <p className="eyebrow">Contact Harish Patel</p>
-        <h2>Interested in 625 Yarrow Street?</h2>
-        <p>Submit your information below and Harish will follow up with tour options and full property details.</p>
+        <h2>Looking for a Home Like This?</h2>
+        <p>Submit your information below and Harish will follow up with similar homes.</p>
         <ContactForm />
       </section>
 
@@ -2691,7 +2695,7 @@ function WashingtonPage() {
     (_, i) => `/listings/washington/washington-${i + 1}.jpg`
   )
 
-  const highlights = ['3 Bedrooms','2 Bathrooms','1,700 Sq Ft','Built 2005','Open Concept Layout','Updated Kitchen','Attached Garage','Private Backyard','McKinney Location','Available for Lease','Move-In Ready','Great School District']
+  const highlights = ['3 Bedrooms','2 Bathrooms','1,700 Sq Ft','Built 2004','Open Concept Layout','Updated Kitchen','Attached Garage','Private Backyard','McKinney Location','Available for Lease','Move-In Ready','Great School District']
   const standouts = [
     ['Comfortable 1,700 Sq Ft Layout', 'Three bedrooms and two bathrooms offer a well-proportioned floor plan ideal for individuals, couples, or small families.'],
     ['Open Concept Living', 'The kitchen and living areas flow together, creating a bright and functional space for everyday living and entertaining.'],
@@ -2714,9 +2718,9 @@ function WashingtonPage() {
       >
         <div className="listingHeroContent">
           <a href="/#listings" className="backLink">← Back to Listings</a>
-          <p className="eyebrow">Residential Lease</p>
+          <p className="eyebrow">For Lease</p>
           <h1>9929 George Washington Dr</h1>
-          <p>McKinney, Texas 75070 • Move-In Ready</p>
+          <p>McKinney, Texas 75072 • Move-In Ready</p>
           <p className="listingPrice">$2,199 / Month</p>
           <ViewCounter slug="washington" />
           <div className="buttons">
@@ -2730,7 +2734,7 @@ function WashingtonPage() {
         <div><strong>3</strong>Bedrooms</div>
         <div><strong>2</strong>Bathrooms</div>
         <div><strong>1,700</strong>Sq Ft</div>
-        <div><strong>2005</strong>Built</div>
+        <div><strong>2004</strong>Built</div>
         <div><strong>McKinney</strong>Location</div>
         <div><strong>Lease</strong>Home</div>
       </section>
@@ -2738,7 +2742,7 @@ function WashingtonPage() {
       <section className="listingSection">
         <h2>Comfortable Living in McKinney</h2>
         <p className="listingDescription">
-          Welcome to 9929 George Washington Dr — a comfortable 1,700 square foot lease home in McKinney offering three bedrooms and two bathrooms in a functional, single-story layout. Built in 2005, this home features an open-concept living and kitchen area ideal for everyday living.
+          Welcome to 9929 George Washington Dr — a comfortable 1,700 square foot lease home in McKinney offering three bedrooms and two bathrooms in a functional, single-story layout. Built in 2004, this home features an open-concept living and kitchen area ideal for everyday living.
         </p>
         <p className="listingDescription">
           Enjoy a private backyard, attached garage, and a convenient McKinney location close to shopping, dining, and top-rated schools. Available for lease at $2,199 per month.
@@ -2753,9 +2757,9 @@ function WashingtonPage() {
         <PropertyReel
           images={washingtonImages}
           address="9929 George Washington Dr"
-          city="McKinney, Texas 75070"
+          city="McKinney, Texas 75072"
           price="$2,199 / Month"
-          beds="3" baths="2" sqft="1,700" built="2005"
+          beds="3" baths="2" sqft="1,700" built="2004"
           listingUrl="/listings/washington"
           roomLabels={['Exterior','Entry','Living Room','Living Room','Kitchen','Kitchen','Kitchen','Dining','Primary Suite','Primary Bath','Bedroom','Bedroom','Bathroom','Hallway','Backyard']}
           slideTitles={['Inviting Front Elevation','Bright Entry Foyer','Open Concept Living Room','Spacious Living Area with Natural Light','Updated Kitchen with Ample Cabinetry','Kitchen with Stainless Appliances','Kitchen Open to Living Area','Dining Area Open to Kitchen','Primary Bedroom Suite','Primary Bathroom','Secondary Bedroom','Third Bedroom','Full Secondary Bathroom','Hallway & Storage','Private Backyard']}
@@ -3010,7 +3014,7 @@ function HomePage() {
     ⭐ 5.0 Google Reviews
   </a>
 </div>
-          <div className="agent"><img className="agentImage" src="/harish-patel.png" alt="Harish Patel Realtor" /><div><h3>Harish Patel</h3><p>Realtor®</p><p>972-552-0158</p><p>realtor.harishp@gmail.com</p></div></div>
+          <div className="agent"><img className="agentImage" src="/harish-patel.jpg" alt="Harish Patel Realtor" /><div><h3>Harish Patel</h3><p>Realtor®</p><p>972-552-0158</p><p>realtor.harishp@gmail.com</p></div></div>
         </div>
         <div className="heroCard"><div className="logoPanel"><img src="/rek-logo-1.png" alt="REKonnection Logo" /></div></div>
       </section>
@@ -3039,7 +3043,7 @@ function HomePage() {
         <div className="propertyGrid">
           {listings.map((p, index) => (
             <article className="propertyCard" key={p.slug}>
-              <div className="imageWrap"><img src={p.image} alt={`${p.title}, ${p.city}`} /><div className="numberBadge">{index + 1}</div><div className="statusBadge">{p.status}</div></div>
+              <div className="imageWrap"><img src={p.image} alt={`${p.title}, ${p.city}`} loading="lazy" /><div className="numberBadge">{index + 1}</div><div className="statusBadge">{p.status}</div></div>
               <div className="propertyBody"><p className="propertyPrice">{p.price}</p><h3>{p.title}</h3><p className="propertyCity">{p.city}</p><div className="facts">{p.facts.map((fact) => <span key={fact}>{fact}</span>)}</div><a className="propertyButton" href={p.link || '#contact'}>{p.link ? 'View Details' : 'Schedule Showing'}</a></div>
             </article>
           ))}
@@ -3077,7 +3081,7 @@ function HomePage() {
 
       <section className="homeValue"><div><p className="eyebrow">Home Value</p><h2>Curious What Your Home Is Worth?</h2><p>Get a personalized North Texas home value estimate and selling strategy from Harish Patel.</p></div><a href="#contact" className="btnGold">Request Home Valuation</a><a href="https://calendly.com/realtor-harishp/30min" target="_blank" className="btnGold">Book a Consultation</a></section>
 
-      <section id="about" className="about"><div className="aboutPhotoWrap"><img src="/harish-patel.png" alt="Harish Patel" /></div><div><p className="eyebrow dark">Meet Your Realtor</p><h2>Harish Patel</h2><p>Harish helps North Texas clients buy, sell, lease, and invest with confidence through premium marketing, strong communication, and relationship-first service.</p><a href="tel:9725520158" className="btnGold inlineButton">Call 972-552-0158</a></div></section>
+      <section id="about" className="about"><div className="aboutPhotoWrap"><img src="/harish-patel.jpg" alt="Harish Patel" /></div><div><p className="eyebrow dark">Meet Your Realtor</p><h2>Harish Patel</h2><p>Harish helps North Texas clients buy, sell, lease, and invest with confidence through premium marketing, strong communication, and relationship-first service.</p><a href="tel:9725520158" className="btnGold inlineButton">Call 972-552-0158</a></div></section>
       <RecommendedBusinessesSection />
       <GoogleReviewsSection />
       <section id="contact" className="contact"><p className="eyebrow">Contact Harish Patel</p><h2>Ready To Make Your Next Move?</h2><p>Let’s create a strategy for buying, selling, leasing, or investing in North Texas real estate.</p><ContactForm /></section>
@@ -3150,7 +3154,27 @@ function MarketingStudio() {
 }
 
 
+const pageMeta = {
+  '/listings/glen-heather': ['2351 Glen Heather Lane, Prosper TX 75078 | For Sale or Lease', 'Five-bedroom Star Trail home in Prosper, TX for $799,999 or $4,799 a month. See photos and book a tour with Harish Patel.'],
+  '/listings/412-watertown': ['412 Watertown Drive, McKinney TX 75071 | For Lease', 'New five-bedroom, three-bath home for lease in McKinney, TX at $3,499 a month. See photos, video and lease details.'],
+  '/listings/605-ridgewood': ['605 Ridgewood Drive, Van Alstyne TX 75495 | For Lease', 'Three-bedroom, 2.5-bath home for lease in Van Alstyne, TX at $2,199 a month. See photos, pet terms and lease details.'],
+  '/listings/washington': ['9929 George Washington Dr, McKinney TX 75072 | For Lease', 'Three-bedroom, two-bath home for lease in McKinney, TX at $2,199 a month. See photos and book a tour with Harish Patel.'],
+  '/listings/400-stonebrook': ['400 Stonebrook Pkwy #303, Frisco TX | Office Space', 'Commercial office suite with four offices in Frisco, TX at $429,999. See photos and details.'],
+  '/listings/400-stonebrook-pkwy': ['400 Stonebrook Pkwy #301, Frisco TX | Office for Lease', 'Office suite for lease in Frisco, TX with four offices and a conference room at $3,299 a month.'],
+  '/listings/4414-silverweed-lane': ['4414 Silverweed Lane, Melissa TX | Investment Property', 'Three-bedroom, 2.5-bath home in Melissa, TX at $379,999. See photos and details.'],
+  '/listings/Yarrow/Yarrow': ['625 Yarrow Street, Little Elm TX | Leased', '625 Yarrow Street in Little Elm, TX has been leased. Contact Harish Patel for similar homes.'],
+  '/listings/corner/corner': ['754 Corner Post Path, Celina TX | Sold', '754 Corner Post Path in Celina, TX has sold. Contact Harish Patel for similar homes.'],
+  '/listings/stillwater': ['6451 Still Water Court, Midlothian TX | Leased', '6451 Still Water Court in Midlothian, TX has been leased. Contact Harish Patel for similar homes.']
+}
+
 function App() {
+  React.useEffect(() => {
+    const meta = pageMeta[window.location.pathname.replace(/\/$/, '')]
+    if (!meta) return
+    document.title = `${meta[0]} | Harish Patel`
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta[1])
+  }, [])
+
   useGoogleAnalytics(GA4_MEASUREMENT_ID)
   const path = window.location.pathname
   if (path === '/marketing-studio') {
