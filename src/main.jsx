@@ -8,6 +8,7 @@ import { testimonials } from './data/testimonials'
 import { cities } from './data/cities'
 import PropertyReel from './PropertyReel'
 import ViewCounter from './ViewCounter'
+import LeadPage, { leadPageFor } from './LeadPages'
 
 // Replace with your real GA4 Measurement ID (Admin > Data Streams in Google
 // Analytics). Tracks every full page load automatically — homepage and
@@ -316,6 +317,7 @@ function MarketActivitySection() {
       {sections.filter((section) => section.items.length).map((section) => (
         <div key={section.title} className="activitySection">
           <h3>{section.title}</h3>
+          {section.title === 'Available for Lease' && <p className="rentalAsk">Need something different? <a href="/rentals">Tell Harish what you are looking for</a></p>}
 
           <div className="activityGrid">
             {section.items.map((item) => (
@@ -3082,7 +3084,7 @@ function HomePage() {
 
       <section className="areasServed"><p className="eyebrow dark">Areas Served</p><h2>Helping Clients Across North Texas</h2><div className="areaGrid">{['Frisco','Plano','McKinney','Little Elm','Aubrey','Melissa','Prosper','Celina','Allen','Arlington'].map((city) => <div className="areaPill" key={city}>{city}</div>)}</div></section>
 
-      <section className="homeValue"><div><p className="eyebrow">Home Value</p><h2>Curious What Your Home Is Worth?</h2><p>Get a personalized North Texas home value estimate and selling strategy from Harish Patel.</p></div><a href="#contact" className="btnGold">Request Home Valuation</a><a href="https://calendly.com/realtor-harishp/30min" target="_blank" className="btnGold">Book a Consultation</a></section>
+      <section className="homeValue"><div><p className="eyebrow">Home Value</p><h2>Curious What Your Home Is Worth?</h2><p>Get a personalized North Texas home value estimate and selling strategy from Harish Patel.</p></div><a href="/home-value" className="btnGold">Request Home Valuation</a><a href="https://calendly.com/realtor-harishp/30min" target="_blank" className="btnGold">Book a Consultation</a></section>
 
       <section id="about" className="about"><div className="aboutPhotoWrap"><img src="/harish-patel.jpg" alt="Harish Patel" /></div><div><p className="eyebrow dark">Meet Your Realtor</p><h2>Harish Patel</h2><p>Harish helps North Texas clients buy, sell, lease, and invest with confidence through premium marketing, strong communication, and relationship-first service.</p><a href="tel:9725520158" className="btnGold inlineButton">Call 972-552-0158</a></div></section>
       <RecommendedBusinessesSection />
@@ -3157,6 +3159,18 @@ function MarketingStudio() {
 }
 
 
+function LeadFooter() {
+  return (
+    <footer>
+      <img src="/rek-logo.png" alt="REKonnection Logo" />
+      <p>Harish Patel • Realtor® • 972-552-0158 • realtor.harishp@gmail.com</p>
+      <p className="footerAddress">100 N Central Expwy, Suite #913, Richardson, TX 75080</p>
+      <FooterLinks />
+      <SocialLinks />
+    </footer>
+  )
+}
+
 const pageMeta = {
   '/listings/glen-heather': ['2351 Glen Heather Lane, Prosper TX 75078 | For Sale or Lease', 'Five-bedroom Star Trail home in Prosper, TX for $799,999 or $4,799 a month. See photos and book a tour with Harish Patel.'],
   '/listings/412-watertown': ['412 Watertown Drive, McKinney TX 75071 | For Lease', 'New five-bedroom, three-bath home for lease in McKinney, TX at $3,499 a month. See photos, video and lease details.'],
@@ -3183,6 +3197,11 @@ function App() {
   if (path === '/marketing-studio') {
   return <MarketingStudio />
 }
+  const leadPage = leadPageFor(path)
+  if (leadPage) {
+    const lease = marketSections.find((s) => s.title === 'Available for Lease')
+    return <LeadPage page={leadPage} Header={Header} Footer={LeadFooter} rentals={/^\/rentals/.test(path) ? lease?.items : null} />
+  }
   const dynamicListing = listings.find((listing) => listing.link === path)
   const citySlug = window.location.pathname.replace('/cities/', '')
   const cityPage = cities.find((city) => city.slug === citySlug)

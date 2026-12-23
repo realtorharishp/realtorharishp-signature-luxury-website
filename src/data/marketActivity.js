@@ -49,7 +49,8 @@ export const marketSections = [
         price: '$2,199 / Month',
         image: '/listings/washington/washington-1.jpg',
         status: 'For Lease',
-        link: '/listings/washington'
+        link: '/listings/washington',
+        vouchers: true
       },
       {
         address: '412 Watertown Drive',
@@ -57,7 +58,8 @@ export const marketSections = [
         price: '$3,499 / Month',
         image: '/listings/closed/412-watertown.jpg',
         status: 'For Lease',
-        link: '/listings/412-watertown'
+        link: '/listings/412-watertown',
+        vouchers: true
       },
       {
         address: '2351 Glen Heather Lane',
