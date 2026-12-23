@@ -1,0 +1,22 @@
+/* Seasonal theme. Only applies while holiday.js adds "holiday" to <html>. */
+.holiday{--pine:#0f3d2e;--pine-deep:#082219;--berry:#a3152a;--ivory:#fbf6e9}
+.holidayBar{position:relative;z-index:60;background:var(--berry);color:#fff;text-align:center;font:600 15px/1.4 Arial,sans-serif;padding:11px 48px}
+.holidayBar button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.holidayLights{position:absolute;left:0;right:0;top:100%;height:30px;overflow:hidden;pointer-events:none;z-index:1}
+.holidayLights svg{display:block;height:30px;width:2400px!important;max-width:none!important}
+.holidayLights .b{animation:hl 2.4s ease-in-out infinite}
+.holidayLights .b:nth-of-type(2n){animation-delay:-1.2s}
+@keyframes hl{50%{opacity:.4}}
+.holidaySnow{position:absolute;top:0;left:0;width:100%;height:100vh;pointer-events:none;z-index:45}
+.holiday #root .hero{position:relative;background:radial-gradient(circle at 78% 18%,#2a6b52 0,transparent 46%),linear-gradient(170deg,var(--pine),var(--pine-deep));color:var(--ivory);padding-bottom:150px}
+.holiday #root .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:110px;pointer-events:none;background:url(/holiday/pines.svg) bottom center/auto 110px repeat-x}
+.holiday #root .hero h1,.holiday #root .hero .agent h3{color:var(--ivory)}
+.holiday #root .hero h1 span,.holiday #root .hero .eyebrow{color:#e6c65c}
+.holiday #root .hero .subtitle,.holiday #root .hero .agent p{color:#dfe8e0}
+.holiday #root .hero .btnOutline{color:var(--ivory);border-color:var(--ivory);background:transparent}
+.holiday .statusBadge,.holiday .badge{background:var(--berry);color:#fff;border-color:var(--berry)}
+.holiday .incentiveBanner{background:var(--pine);color:#fff;border-color:var(--pine)}
+.holiday .homeValue{background:var(--pine)}
+@media(max-width:768px){.holidayBar{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.holidaySnow{display:none}.holidayLights .b{animation:none}}
+@media print{.holidaySnow,.holidayBar,.holidayLights{display:none}}

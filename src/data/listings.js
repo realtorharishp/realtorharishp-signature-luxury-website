@@ -1,5 +1,25 @@
 export const listings = [
   {
+    slug: 'glen-heather',
+    status: 'For Sale',
+    title: '2351 Glen Heather Lane',
+    city: 'Prosper, Texas 75078',
+    price: '$799,999',
+    image: '/listings/glen-heather/cover.svg',
+    facts: ['5 Bed', '4.5 Bath', '3,915 Sq Ft', 'Built 2021'],
+    link: '/listings/glen-heather'
+  },
+  {
+    slug: 'glen-heather-lease',
+    status: 'For Lease',
+    title: '2351 Glen Heather Lane',
+    city: 'Prosper, Texas 75078',
+    price: '$4,799 / Month',
+    image: '/listings/glen-heather/cover.svg',
+    facts: ['5 Bed', '4.5 Bath', '3,915 Sq Ft', 'Built 2021'],
+    link: '/listings/glen-heather'
+  },
+  {
     slug: 'bird-creek',
     status: 'Premium Residential Sale',
     title: '725 Bird Creek Drive',
@@ -9,21 +29,6 @@ export const listings = [
     facts: ['3 Bed', '2 Bath', '2,025 Sq Ft', 'Built 2017'],
     link: '/listings/bird-creek/'
   },
-  {
-    slug: 'corner',
-    status: 'SOLD',
-    title: '754 Corner Post Path',
-    city: 'Celina, Texas 75009',
-    price: '$549,999',
-    image: '/listings/corner/corner-1.jpg',
-    gallery: Array.from(
-      { length: 25 },
-      (_, i) => `/listings/corner/corner-${i + 1}.jpg`
-    ),
-    facts: ['4 Bed', '3 Bath', '3,008 Sq Ft', 'Built 2020'],
-    link: '/listings/corner/corner'
-  },
-  
   {
     slug: 'Yarrow',
     status: 'LEASED',
@@ -38,21 +43,6 @@ export const listings = [
     facts: ['5 Bed', '4 Bath', '4,070 Sq Ft', 'Built 2018'],
     link: '/listings/Yarrow/Yarrow'
   },
-  {
-    slug: 'stillwater',
-    status: 'LEASED',
-    title: '6451 Still Water Court',
-    city: 'Midlothian, Texas 76065',
-    price: '$3,699',
-    image: '/listings/stillwater/stillwater-1.jpg',
-    gallery: Array.from(
-      { length: 15 },
-      (_, i) => `/listings/stillwater/stillwater-${i + 1}.jpg`
-    ),
-    facts: ['4 Bed', '3.5 Bath', '3,159 Sq Ft', 'Built 2016'],
-    link: '/listings/stillwater'
-  },
-  
   {
     slug: '400-stonebrook-303',
     status: 'Commercial Property',

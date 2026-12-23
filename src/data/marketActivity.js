@@ -5,7 +5,7 @@ export const marketSections = [
     {
       slug: 'bird-creek',
       status: 'Premium Residential Sale',
-      title: '725 Bird Creek Drive',
+      address: '725 Bird Creek Drive',
       city: 'Little Elm, Texas 75068',
       price: '$313,999',
       image: '/premium-listings/bird-creek-front.png',
@@ -17,30 +17,38 @@ export const marketSections = [
 
   {
     title: 'Under Contract',
-    items: [
-        
- {
-          address: '625 Yarrow Street',
-          city: 'Little Elm, Texas 75068',
-          price: '$3599',
-          image: '/listings/Yarrow/Yarrow-1.jpg',
-          status: 'Available'
-        },   
-       
-       
-      
-      
-      ]
+    items: []
   },
 
   {
     title: 'Recently Closed',
      items: [
+       {
+          address: '412 Watertown Drive',
+          city: 'McKinney, TX 75071',
+          price: 'Closed December 2026',
+          image: '/listings/closed/412-watertown.svg',
+          status: 'SOLD'
+        },
+       {
+          address: '1600 Swan Street',
+          city: 'Van Alstyne, TX 75495',
+          price: '$3,299 / Month',
+          image: 'https://cdn.aryeo.com/listings/1600-swan-st-van-alstyne-tx-75495-28750729/resized/large/large-01a08d71-3928-716a-ac40-16f9bbf3c670.jpeg',
+          status: 'Leased'
+        },
+       {
+          address: '625 Yarrow Street',
+          city: 'Little Elm, Texas 75068',
+          price: '$3,595 / Month',
+          image: '/listings/Yarrow/Yarrow-1.jpg',
+          status: 'Leased'
+        },
         
        {
           address: '6451 Still Water Court',
           city: 'Midlothian, Texas 76065',
-          price: '$3,699',
+          price: '$3,699 / Month',
           image: '/listings/stillwater/stillwater-1.jpg',
           status: 'Leased'
         } , 
@@ -54,7 +62,7 @@ export const marketSections = [
         },
        
        {
-          address: '5109 Fort Bucker Drive',
+          address: '5109 Fort Buckner Drive',
           city: 'Mckinney, TX',
           price: '$605,000',
           image: '/listings/fort-buckner.jpg',
@@ -88,7 +96,7 @@ export const marketSections = [
           address: '6204 Emery Hill Drive',
           city: 'Mckinney, TX',
           price: '$359,999',
-          image: '/listings/dotty/dotty-1.jpg',
+          image: '/listings/closed/6204-emery-hill.svg',
           status: 'SOLD'
         },
        
@@ -126,7 +134,7 @@ export const marketSections = [
        
        {
           address: '4433 Ginger Road',
-          city: 'Prosper, TX',
+          city: 'Celina, TX',
           price: '$670,000',
           image: '/listings/ginger.jpg',
           status: 'SOLD'
@@ -134,9 +142,9 @@ export const marketSections = [
        {
           address: '1324 Rockwell Drive',
           city: 'Little Elm, TX, 75068',
-          price: '$2,530',
+          price: '$2,530 / Month',
           image: '/listings/1324-rockwell/rockwell.jpg',
-          status: 'SOLD'
+          status: 'Leased'
         }
        
       ]

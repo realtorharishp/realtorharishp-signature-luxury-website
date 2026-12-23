@@ -75,7 +75,7 @@ function ContactForm() {
         <option>Leasing</option>
         <option>Investing</option>
         <option>Commercial</option>
-        <option>754 Corner Post Path Private Tour</option>
+        <option>2351 Glen Heather Lane Private Tour</option>
         <option>14839 Story Lane Private Tour</option>
       </select>
       <textarea name="message" placeholder="Tell me about your real estate goals" required></textarea>
@@ -307,7 +307,7 @@ function MarketActivitySection() {
 
       <h2>Active Real Estate Pipeline</h2>
 
-      {sections.map((section) => (
+      {sections.filter((section) => section.items.length).map((section) => (
         <div key={section.title} className="activitySection">
           <h3>{section.title}</h3>
 
@@ -349,14 +349,14 @@ function CornerPostPage() {
     'Media Room',
     'Spacious Living Areas',
     'Premium Celina Location',
-    'Available for Sale or Lease'
+    'Closed October 2026'
   ]
 
   const standouts = [
     ['Featured Celina Opportunity', 'A well-appointed American Legend home in Celina with flexible living and entertaining spaces.'],
     ['Work + Entertainment', 'Dedicated study/office plus game and media rooms give the floor plan excellent flexibility.'],
     ['3-Car Garage', 'Extra garage capacity provides room for vehicles, storage, hobbies, or household equipment.'],
-    ['Private Tour Available', 'Contact Harish Patel for current sale, lease, showing, and incentive details.']
+    ['Looking for Something Similar?', 'Contact Harish Patel for homes like this one in Celina and Prosper.']
   ]
 
   return (
@@ -372,13 +372,13 @@ function CornerPostPage() {
       >
         <div className="listingHeroContent">
           <a href="/#listings" className="backLink">← Back to Listings</a>
-          <p className="eyebrow">Featured Listing</p>
+          <p className="eyebrow">Sold</p>
           <h1>754 Corner Post Path</h1>
           <p>Celina, Texas 75009 • American Legend Home • 3-Car Garage</p>
-          <p className="listingPrice">$573,999</p>
+          <p className="listingPrice">Sold</p>
           <ViewCounter slug="corner" />
           <div className="buttons">
-            <a href="#private-tour" className="btnGold">Schedule Private Tour</a>
+            <a href="#private-tour" className="btnGold">Find a Similar Home</a>
             <a href="tel:9725520158" className="btnOutline">Call Harish</a>
           </div>
         </div>
@@ -394,12 +394,12 @@ function CornerPostPage() {
       </section>
 
       <section className="listingSection">
-        <h2>Featured Home in Celina</h2>
+        <h2>Recently Sold in Celina</h2>
         <p className="listingDescription">
-          Discover 754 Corner Post Path, a spacious American Legend home in Celina offering flexible living, work, and entertainment areas. The home includes a private study/office, game room, media room, and a 3-car garage.
+          Discover 754 Corner Post Path, a spacious American Legend home in Celina with flexible living, work, and entertainment areas. The home includes a private study/office, game room, media room, and a 3-car garage.
         </p>
         <p className="listingDescription">
-          Offered at $573,999 and available for sale or lease. Contact Harish Patel for current availability, showing times, lease terms, and complete property details.
+          This home has sold. Contact Harish Patel for similar homes in the area, or for a value estimate on your own home.
         </p>
         <div className="highlightGrid">
           {highlights.map((item) => <div key={item}>{item}</div>)}
@@ -412,7 +412,7 @@ function CornerPostPage() {
           images={cornerImages}
           address="754 Corner Post Path"
           city="Celina, Texas 75009"
-          price="$573,999"
+          price="Sold"
           beds="4"
           baths="3"
           sqft="3,008"
@@ -431,8 +431,135 @@ function CornerPostPage() {
       </section>
 
       <section id="private-tour" className="tourCTA">
+        <p className="eyebrow">Similar Homes</p>
+        <h2>Missed This One?</h2>
+        <p>Contact Harish Patel to tour similar homes in Celina and Prosper.</p>
+        <div className="tourActions">
+          <a className="btnGold" href="tel:9725520158">Call 972-552-0158</a>
+          <a className="btnOutline" href="sms:9725520158">Text Harish</a>
+          <a className="btnGold" href="https://calendly.com/realtor-harishp/30min" target="_blank" rel="noopener noreferrer">Book Consultation</a>
+        </div>
+      </section>
+
+      <section id="contact" className="contact">
+        <p className="eyebrow">Contact Harish Patel</p>
+        <h2>Looking for a Home Like This?</h2>
+        <p>Submit your information below and Harish will follow up with similar homes.</p>
+        <ContactForm />
+      </section>
+
+      <footer>
+        <img src="/rek-logo.png" alt="REKonnection Logo" />
+        <p>Harish Patel • Realtor® • 972-552-0158 • realtor.harishp@gmail.com</p>
+        <p className="footerAddress">100 N Central Expwy, Suite #913, Richardson, TX 75080</p>
+        <FooterLinks />
+        <SocialLinks />
+      </footer>
+
+      <FloatingSocialBar />
+      <FloatingButtons />
+    </div>
+  )
+}
+
+function GlenHeatherPage() {
+  // Add photos to public/listings/glen-heather/ and list them here.
+  const glenImages = ['/listings/glen-heather/cover.svg']
+
+  const highlights = [
+    'Star Trail Community',
+    'Prosper ISD',
+    'Two En-Suite Bedrooms Downstairs',
+    'Private Study',
+    'Formal Dining Room',
+    'Game Room',
+    'Media Room',
+    '2.5-Car Garage'
+  ]
+
+  const standouts = [
+    ['For Sale or Lease', 'Buy at $799,999 or lease at $4,799 per month. Call Harish to talk through which one fits.'],
+    ['Room for Guests', 'Two first-floor bedrooms each have a private bath, which suits guests or multigenerational living.'],
+    ['Work + Entertainment', 'A study, game room and media room give everyone their own space.'],
+    ['Star Trail in Prosper', 'A sought-after Prosper community, zoned to Prosper ISD.']
+  ]
+
+  return (
+    <div>
+      <Header />
+
+      <section
+        className="listingPageHero"
+        style={{
+          background:
+            "linear-gradient(135deg,#1d1d1d,#070707)"
+        }}
+      >
+        <div className="listingHeroContent">
+          <a href="/#listings" className="backLink">← Back to Listings</a>
+          <p className="eyebrow">Featured Listing</p>
+          <h1>2351 Glen Heather Lane</h1>
+          <p>Prosper, Texas 75078 • Star Trail • For Sale or Lease</p>
+          <p className="listingPrice">$799,999 or $4,799 / Month</p>
+          <ViewCounter slug="glen-heather" />
+          <div className="buttons">
+            <a href="#private-tour" className="btnGold">Schedule Private Tour</a>
+            <a href="tel:9725520158" className="btnOutline">Call Harish</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="statsBar">
+        <div><strong>5 Bed</strong></div>
+        <div><strong>4.5 Bath</strong></div>
+        <div><strong>3,915 Sq Ft</strong></div>
+        <div><strong>Built 2021</strong></div>
+        <div><strong>2.5-Car Garage</strong></div>
+        <div><strong>Game + Media + Office</strong></div>
+      </section>
+
+      <section className="listingSection">
+        <h2>Featured Home in Prosper</h2>
+        <p className="listingDescription">
+          Welcome to 2351 Glen Heather Lane, a five-bedroom, 4.5-bath home in Prosper's Star Trail community. The first floor has two bedrooms with private baths, a study and a formal dining room, and the kitchen opens to the main living area.
+        </p>
+        <p className="listingDescription">
+          Offered for sale at $799,999 (MLS# 21455143) or for lease at $4,799 per month (MLS# 21451539). Contact Harish Patel for showing times, lease terms and full property details.
+        </p>
+        <div className="highlightGrid">
+          {highlights.map((item) => <div key={item}>{item}</div>)}
+        </div>
+      </section>
+
+      {glenImages.length > 1 && (
+      <section className="listingSection alt">
+        <h2>Photo Gallery</h2>
+        <PropertyReel
+          images={glenImages}
+          address="2351 Glen Heather Lane"
+          city="Prosper, Texas 75078"
+          price="$799,999"
+          beds="5"
+          baths="4.5"
+          sqft="3,915"
+          built="2021"
+          listingUrl="/listings/glen-heather"
+        />
+      </section>
+      )}
+
+      <section className="listingSection">
+        <h2>Why This Home Stands Out</h2>
+        <div className="standoutGrid">
+          {standouts.map(([title, text]) => (
+            <div key={title}><h3>{title}</h3><p>{text}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="private-tour" className="tourCTA">
         <p className="eyebrow">Private Tour</p>
-        <h2>Tour 754 Corner Post Path</h2>
+        <h2>Tour 2351 Glen Heather Lane</h2>
         <p>Contact Harish Patel for current availability and showing options.</p>
         <div className="tourActions">
           <a className="btnGold" href="tel:9725520158">Call 972-552-0158</a>
@@ -443,7 +570,7 @@ function CornerPostPage() {
 
       <section id="contact" className="contact">
         <p className="eyebrow">Contact Harish Patel</p>
-        <h2>Interested in 754 Corner Post Path?</h2>
+        <h2>Interested in 2351 Glen Heather Lane?</h2>
         <p>Submit your information below and Harish will follow up with property and tour details.</p>
         <ContactForm />
       </section>
@@ -959,7 +1086,10 @@ function VillageWoodPage() {
   )
 }
 
-const featuredListings = listings.slice(0, 6)
+const featuredListings = listings
+  .filter((listing) => !/leased|sold/i.test(listing.status))
+  .filter((listing, i, all) => all.findIndex((l) => l.link === listing.link) === i)
+  .slice(0, 6)
 
 function HemmingwayPage() {
   const hemmingImages = Array.from(
@@ -2021,10 +2151,10 @@ function StillwaterPage() {
       >
         <div className="listingHeroContent">
           <a href="/#listings" className="backLink">← Back to Listings</a>
-          <p className="eyebrow">Residential Sale</p>
+          <p className="eyebrow">Leased</p>
           <h1>6451 Still Water Court</h1>
           <p>Midlothian, Texas 76065 • 2016 Build • Primary Down</p>
-          <p className="listingPrice">$764,999</p>
+          <p className="listingPrice">$3,699 / Month</p>
           <ViewCounter slug="stillwater" />
           <div className="buttons">
             <a href="#contact" className="btnGold">Schedule Private Tour</a>
@@ -2048,7 +2178,7 @@ function StillwaterPage() {
           Welcome to 6451 Still Water Court — a well-appointed 3,159 square foot home in Midlothian offering four bedrooms and three and a half bathrooms across a spacious two-story floor plan. Built in 2016, this home pairs classic curb appeal with a functional, family-friendly layout.
         </p>
         <p className="listingDescription">
-          The main-floor primary suite provides a private retreat, while the upstairs game room and additional bedrooms offer flexible space for family living or a home office. A covered patio and 2-car garage complete this Midlothian offering, listed at $764,999.
+          The main-floor primary suite provides a private retreat, while the upstairs game room and additional bedrooms offer flexible space for family living or a home office. A covered patio and 2-car garage complete this Midlothian offering. This home has been leased.
         </p>
         <div className="highlightGrid">
           {highlights.map((item) => <div key={item}>{item}</div>)}
@@ -2061,7 +2191,7 @@ function StillwaterPage() {
           images={stillwaterImages}
           address="6451 Still Water Court"
           city="Midlothian, Texas 76065"
-          price="$764,999"
+          price="$3,699 / Month"
           beds="4" baths="3.5" sqft="3,159" built="2016"
           listingUrl="/listings/stillwater"
           roomLabels={['Exterior','Entry','Living Room','Living Room','Kitchen','Kitchen','Kitchen','Dining','Primary Suite','Primary Bath','Primary Bath','Game Room','Bedroom','Bedroom','Backyard']}
@@ -2670,15 +2800,15 @@ function HomePage() {
       <section className="featuredListing">
         <div className="featuredListingInner">
           <img
-            src="/listings/corner/corner-1.jpg"
-            alt="754 Corner Post Path Celina TX"
+            src="/listings/glen-heather/cover.svg"
+            alt="2351 Glen Heather Lane Prosper TX"
           />
           <div className="featuredCopy">
-            <p className="eyebrow dark">Featured Listing</p>
-            <h2>754 Corner Post Path, Celina</h2>
-            <div className="incentiveBanner">Offered at $573,999</div>
-            <p>American Legend home with a 3-car garage, private study/office, game room, media room, spacious living areas, and flexible sale or lease options.</p>
-            <a href="/listings/corner/corner" className="btnGold">View Full Details</a>
+            <p className="eyebrow dark">Featured Listing • For Sale or Lease</p>
+            <h2>2351 Glen Heather Lane, Prosper</h2>
+            <div className="incentiveBanner">$799,999 or $4,799 / Month</div>
+            <p>Five-bedroom Star Trail home with 4.5 baths, a private study, formal dining, game room, media room, and an open kitchen and living area.</p>
+            <a href="/listings/glen-heather" className="btnGold">View Full Details</a>
           </div>
         </div>
       </section>
@@ -2812,6 +2942,10 @@ function App() {
 if (window.location.pathname.startsWith('/cities/') && cityPage) {
   return <CityPage city={cityPage} />
 }
+  if (/^\/listings\/glen-heather\/?$/.test(window.location.pathname)) {
+    return <GlenHeatherPage />
+  }
+
   if (window.location.pathname === '/listings/corner/corner') {
     return <CornerPostPage />
   }
