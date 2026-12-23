@@ -31,6 +31,44 @@ export const marketSections = [
 },
 
   {
+    title: 'Available for Lease',
+    items: [
+      {
+        address: '605 Ridgewood Drive',
+        city: 'Van Alstyne, Texas 75495',
+        price: '$2,199 / Month',
+        image: '/listings/605-ridgewood/exterior.jpg',
+        status: 'For Lease',
+        link: '/listings/605-ridgewood'
+      },
+      {
+        address: '9929 George Washington Dr',
+        city: 'McKinney, Texas 75070',
+        price: '$2,199 / Month',
+        image: '/listings/washington/washington-1.jpg',
+        status: 'For Lease',
+        link: '/listings/washington'
+      },
+      {
+        address: '412 Watertown Drive',
+        city: 'McKinney, Texas 75071',
+        price: '$3,499 / Month',
+        image: '/listings/closed/412-watertown.jpg',
+        status: 'For Lease',
+        link: '/listings/412-watertown'
+      },
+      {
+        address: '2351 Glen Heather Lane',
+        city: 'Prosper, Texas 75078',
+        price: '$4,799 / Month',
+        image: '/listings/glen-heather/front-exterior.jpg',
+        status: 'For Lease',
+        link: '/listings/glen-heather'
+      }
+    ]
+  },
+
+  {
     title: 'Under Contract',
     items: []
   },

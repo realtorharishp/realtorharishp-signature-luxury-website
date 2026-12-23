@@ -30,6 +30,30 @@ export const listings = [
     link: '/listings/412-watertown'
   },
   {
+    slug: '605-ridgewood',
+    status: 'For Lease',
+    title: '605 Ridgewood Drive',
+    city: 'Van Alstyne, Texas 75495',
+    price: '$2,199 / Month',
+    image: '/listings/605-ridgewood/exterior.jpg',
+    facts: ['3 Bed', '2.5 Bath', '1,890 Sq Ft', 'Built 2024'],
+    link: '/listings/605-ridgewood'
+  },
+  {
+    slug: 'washington',
+    status: 'For Lease',
+    title: '9929 George Washington Dr',
+    city: 'McKinney, Texas 75070',
+    price: '$2,199 / Month',
+    image: '/listings/washington/washington-1.jpg',
+    gallery: Array.from(
+      { length: 15 },
+      (_, i) => `/listings/washington/washington-${i + 1}.jpg`
+    ),
+    facts: ['3 Bed', '2 Bath', '1,700 Sq Ft', 'Built 2005'],
+    link: '/listings/washington'
+  },
+  {
     slug: 'bird-creek',
     status: 'Premium Residential Sale',
     title: '725 Bird Creek Drive',
@@ -88,19 +112,5 @@ export const listings = [
     ),
     facts: ['4 Offices', '1 Bath', '1,225 Sq Ft', 'Suite #301'],
     link: '/listings/400-stonebrook-pkwy'
-  },
-  {
-    slug: 'washington',
-    status: 'LEASED',
-    title: '9929 George Washington Dr',
-    city: 'McKinney, Texas 75070',
-    price: '$2,299 / Month',
-    image: '/listings/washington/washington-1.jpg',
-    gallery: Array.from(
-      { length: 15 },
-      (_, i) => `/listings/washington/washington-${i + 1}.jpg`
-    ),
-    facts: ['3 Bed', '2 Bath', '1,700 Sq Ft', 'Built 2005'],
-    link: '/listings/washington'
   }
 ]

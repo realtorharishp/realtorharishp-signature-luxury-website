@@ -77,6 +77,8 @@ function ContactForm() {
         <option>Commercial</option>
         <option>2351 Glen Heather Lane Private Tour</option>
         <option>412 Watertown Drive Lease Tour</option>
+        <option>605 Ridgewood Drive Lease Tour</option>
+        <option>9929 George Washington Dr Lease Tour</option>
         <option>14839 Story Lane Private Tour</option>
       </select>
       <textarea name="message" placeholder="Tell me about your real estate goals" required></textarea>
@@ -330,7 +332,7 @@ function MarketActivitySection() {
                   <strong>{item.price}</strong>
                   {item.note && <p className="imageNote">{item.note}</p>}
                   {item.when && <p className="openHouseWhen">{item.when}</p>}
-                  {item.link && <a className="openHouseLink" href={item.link}>{item.when ? 'View Details' : 'View Photos'}</a>}
+                  {item.link && <a className="openHouseLink" href={item.link}>{item.when || item.status === 'For Lease' ? 'View Details' : 'View Photos'}</a>}
                 </div>
               </div>
             ))}
@@ -689,6 +691,104 @@ function WatertownPage() {
       <section id="contact" className="contact">
         <p className="eyebrow">Contact Harish Patel</p>
         <h2>Interested in 412 Watertown Drive?</h2>
+        <p>Submit your information below and Harish will follow up with lease and tour details.</p>
+        <ContactForm />
+      </section>
+
+      <footer>
+        <img src="/rek-logo.png" alt="REKonnection Logo" />
+        <p>Harish Patel • Realtor® • 972-552-0158 • realtor.harishp@gmail.com</p>
+        <p className="footerAddress">100 N Central Expwy, Suite #913, Richardson, TX 75080</p>
+        <FooterLinks />
+        <SocialLinks />
+      </footer>
+
+      <FloatingSocialBar />
+      <FloatingButtons />
+    </div>
+  )
+}
+
+function RidgewoodPage() {
+  const front = '/listings/605-ridgewood/exterior.jpg'
+  const photos = [
+    ['kitchen-living', 'Kitchen and Living Room'],
+    ['primary-bedroom', 'Primary Bedroom'],
+    ['primary-bath', 'Primary Bath'],
+    ['primary-bedroom-2', 'Primary Suite'],
+    ['upstairs-floor-plan', 'Upstairs Floor Plan']
+  ].map(([file, room]) => [`/listings/605-ridgewood/${file}.jpg`, room])
+
+  return (
+    <div>
+      <Header />
+
+      <section
+        className="listingPageHero"
+        style={{
+          background: `linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82)), url('${front}') center/cover no-repeat`
+        }}
+      >
+        <div className="listingHeroContent">
+          <a href="/#listings" className="backLink">← Back to Listings</a>
+          <p className="eyebrow">For Lease</p>
+          <h1>605 Ridgewood Drive</h1>
+          <p>Van Alstyne, Texas 75495 • Rolling Ridge</p>
+          <p className="listingPrice">$2,199 / Month</p>
+          <p>Available now • $2,299 security deposit</p>
+          <div className="buttons">
+            <a href="#contact" className="btnGold">Schedule Private Tour</a>
+            <a href="tel:9725520158" className="btnOutline">Call Harish</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="statsBar">
+        <div><strong>3 Bed</strong></div>
+        <div><strong>2.5 Bath</strong></div>
+        <div><strong>1,890 Sq Ft</strong></div>
+        <div><strong>Built 2024</strong></div>
+        <div><strong>2-Car Garage</strong></div>
+      </section>
+
+      <section className="listingSection">
+        <h2>Two-Story Home for Lease in Van Alstyne</h2>
+        <p className="listingDescription">
+          The kitchen, dining and great room share one open space with luxury vinyl plank flooring, a large island and stainless steel appliances. The primary suite is on the first floor, with dual sinks and a walk-in closet. Upstairs there is a loft and two more bedrooms.
+        </p>
+        <p className="listingDescription">
+          The Rolling Ridge community has walking paths and a pond, and the home is zoned to Van Alstyne ISD. MLS# 21410259.
+        </p>
+        <div className="highlightGrid">
+          {[
+            'Six-Month or Yearly Lease',
+            '$40 Application Fee per Adult',
+            'Up to 2 Cats or Dogs, Size Limit',
+            '$500 Pet Deposit, $65 Monthly Pet Fee',
+            'Tenant Pays All Utilities',
+            'Wood-Fenced Yard',
+            'Smart Home System',
+            'Leased Unfurnished'
+          ].map((item) => <div key={item}>{item}</div>)}
+        </div>
+      </section>
+
+      <section className="listingSection alt">
+        <h2>Photo Gallery</h2>
+        <p className="listingDescription">Furniture and decor shown are not included.</p>
+        <div className="photoGrid landscape">
+          {[[front, 'Front Exterior'], ...photos].map(([src, room]) => (
+            <a key={src} className={src.includes('floor-plan') ? 'plan' : undefined} href={src} target="_blank" rel="noopener noreferrer">
+              <img src={src} alt={`${room}, 605 Ridgewood Drive`} loading="lazy" />
+              <span>{room}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="contact">
+        <p className="eyebrow">Contact Harish Patel</p>
+        <h2>Interested in 605 Ridgewood Drive?</h2>
         <p>Submit your information below and Harish will follow up with lease and tour details.</p>
         <ContactForm />
       </section>
@@ -2598,7 +2698,7 @@ function WashingtonPage() {
     ['Private Backyard', 'Enjoy outdoor space with a private backyard, perfect for relaxing or entertaining.'],
     ['Attached Garage', 'Convenient attached garage provides secure parking and additional storage space.'],
     ['Prime McKinney Location', 'Located in McKinney, TX with easy access to shopping, dining, and top-rated schools.'],
-    ['Available for Lease', 'Move-in ready and available for lease at $2,999 per month — ideal for renters seeking a well-located North Texas home.']
+    ['Available for Lease', 'Move-in ready and available for lease at $2,199 per month — ideal for renters seeking a well-located North Texas home.']
   ]
 
   return (
@@ -2617,7 +2717,7 @@ function WashingtonPage() {
           <p className="eyebrow">Residential Lease</p>
           <h1>9929 George Washington Dr</h1>
           <p>McKinney, Texas 75070 • Move-In Ready</p>
-          <p className="listingPrice">$2,999 / Month</p>
+          <p className="listingPrice">$2,199 / Month</p>
           <ViewCounter slug="washington" />
           <div className="buttons">
             <a href="#contact" className="btnGold">Schedule Private Tour</a>
@@ -2641,7 +2741,7 @@ function WashingtonPage() {
           Welcome to 9929 George Washington Dr — a comfortable 1,700 square foot lease home in McKinney offering three bedrooms and two bathrooms in a functional, single-story layout. Built in 2005, this home features an open-concept living and kitchen area ideal for everyday living.
         </p>
         <p className="listingDescription">
-          Enjoy a private backyard, attached garage, and a convenient McKinney location close to shopping, dining, and top-rated schools. Available for lease at $2,999 per month.
+          Enjoy a private backyard, attached garage, and a convenient McKinney location close to shopping, dining, and top-rated schools. Available for lease at $2,199 per month.
         </p>
         <div className="highlightGrid">
           {highlights.map((item) => <div key={item}>{item}</div>)}
@@ -2654,7 +2754,7 @@ function WashingtonPage() {
           images={washingtonImages}
           address="9929 George Washington Dr"
           city="McKinney, Texas 75070"
-          price="$2,999 / Month"
+          price="$2,199 / Month"
           beds="3" baths="2" sqft="1,700" built="2005"
           listingUrl="/listings/washington"
           roomLabels={['Exterior','Entry','Living Room','Living Room','Kitchen','Kitchen','Kitchen','Dining','Primary Suite','Primary Bath','Bedroom','Bedroom','Bathroom','Hallway','Backyard']}
@@ -3065,6 +3165,10 @@ if (window.location.pathname.startsWith('/cities/') && cityPage) {
 }
   if (/^\/listings\/glen-heather\/?$/.test(window.location.pathname)) {
     return <GlenHeatherPage />
+  }
+
+  if (/^\/listings\/605-ridgewood\/?$/.test(window.location.pathname)) {
+    return <RidgewoodPage />
   }
 
   if (/^\/listings\/412-watertown\/?$/.test(window.location.pathname)) {

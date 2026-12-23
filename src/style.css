@@ -1661,3 +1661,9 @@ footer .socialIcons {
 .listingHeroContent .openHouseNote,.featuredCopy .openHouseNote{display:table;margin:14px 0;padding:11px 16px;border-radius:12px;background:#d4af37;color:#000;font-size:16px;line-height:1.35;font-weight:800}
 
 .activityBody .imageNote{margin:10px 0 0;color:#666;font-size:13px}
+
+.photoGrid.landscape{grid-template-columns:repeat(2,1fr)}
+.photoGrid.landscape img{aspect-ratio:5/3}
+.photoGrid.landscape .plan{background:#fff}
+.photoGrid.landscape .plan img{object-fit:contain}
+@media(max-width:700px){.photoGrid.landscape{grid-template-columns:1fr}}
