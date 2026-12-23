@@ -463,8 +463,20 @@ function CornerPostPage() {
 }
 
 function GlenHeatherPage() {
-  // Add photos to public/listings/glen-heather/ and list them here.
-  const glenImages = ['/listings/glen-heather/cover.svg']
+  // Photos live in public/listings/glen-heather/. Add new ones to this list.
+  const glenPhotos = [
+    ['living-room-windows', 'Living Room'],
+    ['foyer', 'Two-Story Foyer'],
+    ['living-kitchen-1', 'Living Room and Kitchen'],
+    ['dining-room', 'Formal Dining'],
+    ['living-room-fireplace', 'Living Room'],
+    ['bathroom', 'Bathroom'],
+    ['game-room-1', 'Upstairs Loft'],
+    ['media-room', 'Media Room'],
+    ['living-kitchen-2', 'Living Room and Kitchen'],
+    ['game-room-2', 'Upstairs Loft'],
+    ['living-kitchen-3', 'Living Room and Kitchen']
+  ]
 
   const highlights = [
     'Star Trail Community',
@@ -492,7 +504,7 @@ function GlenHeatherPage() {
         className="listingPageHero"
         style={{
           background:
-            "linear-gradient(135deg,#1d1d1d,#070707)"
+            "linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82)), url('/listings/glen-heather/cover.jpg') center/cover no-repeat"
         }}
       >
         <div className="listingHeroContent">
@@ -531,22 +543,18 @@ function GlenHeatherPage() {
         </div>
       </section>
 
-      {glenImages.length > 1 && (
       <section className="listingSection alt">
         <h2>Photo Gallery</h2>
-        <PropertyReel
-          images={glenImages}
-          address="2351 Glen Heather Lane"
-          city="Prosper, Texas 75078"
-          price="$799,999"
-          beds="5"
-          baths="4.5"
-          sqft="3,915"
-          built="2021"
-          listingUrl="/listings/glen-heather"
-        />
+        <p className="listingDescription">Photos are virtually staged. Furniture and decor are for illustration and are not included.</p>
+        <div className="photoGrid">
+          {glenPhotos.map(([file, room]) => (
+            <a key={file} href={`/listings/glen-heather/${file}.jpg`} target="_blank" rel="noopener noreferrer">
+              <img src={`/listings/glen-heather/${file}.jpg`} alt={`${room}, 2351 Glen Heather Lane`} loading="lazy" />
+              <span>{room}</span>
+            </a>
+          ))}
+        </div>
       </section>
-      )}
 
       <section className="listingSection">
         <h2>Why This Home Stands Out</h2>
@@ -2800,14 +2808,14 @@ function HomePage() {
       <section className="featuredListing">
         <div className="featuredListingInner">
           <img
-            src="/listings/glen-heather/cover.svg"
+            src="/listings/glen-heather/cover.jpg"
             alt="2351 Glen Heather Lane Prosper TX"
           />
           <div className="featuredCopy">
             <p className="eyebrow dark">Featured Listing • For Sale or Lease</p>
             <h2>2351 Glen Heather Lane, Prosper</h2>
             <div className="incentiveBanner">$799,999 or $4,799 / Month</div>
-            <p>Five-bedroom Star Trail home with 4.5 baths, a private study, formal dining, game room, media room, and an open kitchen and living area.</p>
+            <p>Five-bedroom Star Trail home with 4.5 baths, a private study, formal dining, game room, media room, and an open kitchen and living area. Photo virtually staged.</p>
             <a href="/listings/glen-heather" className="btnGold">View Full Details</a>
           </div>
         </div>

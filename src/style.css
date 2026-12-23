@@ -1643,3 +1643,9 @@ footer .socialIcons {
   font-weight: 700;
   cursor: pointer;
 }
+
+.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1250px;margin:32px auto 0}
+.photoGrid a{position:relative;display:block;border-radius:20px;overflow:hidden}
+.photoGrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.photoGrid span{position:absolute;left:12px;bottom:12px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px}
+@media(max-width:900px){.photoGrid{grid-template-columns:repeat(2,1fr);gap:10px}}
