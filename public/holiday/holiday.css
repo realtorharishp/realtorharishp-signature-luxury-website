@@ -20,3 +20,11 @@
 @media(max-width:768px){.holidayBar{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.holidaySnow{display:none}.holidayLights .b{animation:none}}
 @media print{.holidaySnow,.holidayBar,.holidayLights{display:none}}
+
+/* New Year look */
+.newyear{--pine:#14213d;--pine-deep:#080d1c;--berry:#14213d}
+.newyear .holidayBar{background:#d4af37;color:#14213d}
+.newyear .holidayBar button{color:#14213d}
+.newyear #root .hero{background:radial-gradient(circle at 78% 18%,#2f4377 0,transparent 48%),linear-gradient(170deg,var(--pine),var(--pine-deep))}
+.newyear #root .hero::after{background-image:url(/holiday/skyline.svg)}
+.newyear #root .hero .subtitle,.newyear #root .hero .agent p{color:#dde3f0}
